@@ -1,0 +1,8 @@
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    durb_gimb ash ishi { krimp_durb; }
+    durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi { thrak_durb; }
+    durb_at ishi {} durb_gimb burzum;
+    durb_ash 2 ishi {}
+}

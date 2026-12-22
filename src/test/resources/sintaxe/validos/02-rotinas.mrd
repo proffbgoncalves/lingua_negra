@@ -1,0 +1,5 @@
+lûg ishi {}
+durb ashuk dobro(ashuk n) ishi { thrakul n + n; }
+durb durb_burz exemplo() ishi { ashuk x = dobro(2); }
+ash_durb ishi { thrak exemplo(); }
+durbatulûk ishi {}

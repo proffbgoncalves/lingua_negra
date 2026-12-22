@@ -1,0 +1,10 @@
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk a = 1;
+    gimb a < 2 ishi { a = 2; } gimb_burz ishi { a = 0; }
+    gimbul a ishi {
+        gimb_ash 1 ishi { a = 2; }
+        gimb_burz ishi { a = 0; }
+    }
+}

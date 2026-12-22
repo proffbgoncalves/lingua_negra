@@ -1,0 +1,7 @@
+lûg ishi { thrakat led = nazg(13): búrz; }
+ash_durb ishi {}
+durbatulûk ishi {
+    [ashuk; 3] v = [1, 2, 3];
+    ashuk n = v[0];
+    thrak thrak_burzash burz_ash ul led;
+}
