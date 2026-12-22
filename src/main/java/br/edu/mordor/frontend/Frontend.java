@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import org.antlr.v4.runtime.*;
 
 public final class Frontend {
@@ -27,20 +28,40 @@ public final class Frontend {
     }
 
     private Inspecao processar(String texto, String arquivo) {
-        var lexico = new ColetorErros(arquivo, "léxica");
-        var sintaxe = new ColetorErros(arquivo, "sintática");
-        var lexer = new MordorLexer(CharStreams.fromString(texto, arquivo));
+        ColetorErros errosLexicos = new ColetorErros(arquivo, "léxica");
+        ColetorErros errosSintaticos = new ColetorErros(arquivo, "sintática");
+
+        // 1. Lexer: transforma os caracteres em tokens.
+        CharStream input = CharStreams.fromString(texto, arquivo);
+        MordorLexer lexer = new MordorLexer(input);
         lexer.removeErrorListeners();
-        lexer.addErrorListener(lexico);
-        var fluxo = new CommonTokenStream(lexer);
-        fluxo.fill();
-        fluxo.seek(0);
-        var parser = new MordorParser(fluxo);
+        lexer.addErrorListener(errosLexicos);
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
+        tokens.fill();
+
+        // 2. Tokens inválidos (0b102, "abc sem fim...) também são erros léxicos.
+        for (Token token : tokens.getTokens()) {
+            Optional<String> mensagem = ErrosLexicos.mensagem(token);
+            if (mensagem.isPresent()) {
+                errosLexicos.syntaxError(lexer, token, token.getLine(),
+                        token.getCharPositionInLine(), mensagem.get(), null);
+            }
+        }
+
+        // 3. Parser: monta a árvore a partir dos tokens.
+        MordorParser parser = new MordorParser(tokens);
         parser.removeErrorListeners();
-        parser.addErrorListener(sintaxe);
-        var arvore = parser.programa();
-        var resultado = new ResultadoAnalise(arvore,
-                lexico.erros(), sintaxe.erros());
-        return new Inspecao(resultado, List.copyOf(fluxo.getTokens()), parser);
+        parser.addErrorListener(errosSintaticos);
+        MordorParser.ProgramaContext arvore = parser.programa();
+
+        // 4. Com erro léxico, os erros do parser são só consequência dele.
+        List<String> sintaticos = errosSintaticos.erros();
+        if (!errosLexicos.erros().isEmpty()) {
+            sintaticos = List.of();
+        }
+
+        ResultadoAnalise resultado =
+                new ResultadoAnalise(arvore, errosLexicos.erros(), sintaticos);
+        return new Inspecao(resultado, List.copyOf(tokens.getTokens()), parser);
     }
 }
