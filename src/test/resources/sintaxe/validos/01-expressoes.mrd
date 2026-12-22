@@ -3,4 +3,5 @@ ash_durb ishi {}
 durbatulûk ishi {
     ashuk a = 1 + 2 * 3;
     ashuk<16> b = ashuk<16>(a);
+    ashum_nazg taxa = 1.25e2;
 }

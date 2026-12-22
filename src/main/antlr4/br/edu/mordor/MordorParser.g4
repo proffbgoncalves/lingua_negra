@@ -74,7 +74,7 @@ tipo
     | TIME_TYPE (LT MILLIS GT)?
     | TEXT_TYPE
     | OPTIONAL_BYTE_TYPE
-    | LBRACK tipoBase SEMI INT_LITERAL RBRACK
+    | LBRACK tipoComLargura SEMI INT_LITERAL RBRACK
     ;
 
 tipoComLargura

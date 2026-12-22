@@ -3,5 +3,6 @@ ash_durb ishi {}
 durbatulûk ishi {
     [ashuk; 3] v = [1, 2, 3];
     ashuk n = v[0];
+    [ashuk<16>; 3] leituras = [ashuk<16>(1), ashuk<16>(2), ashuk<16>(3)];
     thrak thrak_burzash burz_ash ul led;
 }
