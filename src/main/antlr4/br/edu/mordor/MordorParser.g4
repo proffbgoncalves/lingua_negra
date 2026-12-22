@@ -70,11 +70,15 @@ parametro
 
 //TIPOS
 tipo
-    : tipoBase (LT INT_LITERAL GT)?
+    : tipoComLargura
     | TIME_TYPE (LT MILLIS GT)?
     | TEXT_TYPE
     | OPTIONAL_BYTE_TYPE
     | LBRACK tipoBase SEMI INT_LITERAL RBRACK
+    ;
+
+tipoComLargura
+    : tipoBase (LT INT_LITERAL GT)?
     ;
 
 tipoBase
@@ -242,7 +246,7 @@ expressaoPrimaria
     | ID
     | LPAREN expressao RPAREN
     | LBRACK expressao (COMMA expressao)* RBRACK
-    | (tipoBase | FLOAT) LPAREN expressao RPAREN
+    | tipoComLargura LPAREN expressao RPAREN
     | TIME_TYPE LPAREN INT_LITERAL COMMA INT_LITERAL RPAREN
     | SERIAL_READ
     | MILLIS
