@@ -103,7 +103,16 @@ LINE_COMMENT: '//' ~[\r\n]* -> skip;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip;
 WS: [ \t\r\n]+ -> skip;
 
+// Entradas inválidas: ficam depois das válidas, que ganham quando o tamanho é igual.
+// Assim, 0b102 vira um token inválido só, e não 0b10 e 2 (seção 26.1 do enunciado).
+// As mensagens de erro ficam em Java, na classe ErrosLexicos.
+NUMERO_INVALIDO: (DIGIT | DECIMAL ('.' DIGIT+)? [eE] [+-] DIGIT+) [\p{L}\p{M}0-9_.]+;
+ESCAPE_INVALIDO: '"' TEXTO_QUALQUER* '"';
+STRING_ABERTA: '"' TEXTO_QUALQUER*;
+COMENTARIO_ABERTO: '/*' (~'*' | '*'+ ~[*/])* '*'*;
+
 fragment DECIMAL: '0' | [1-9] DIGIT*;
 fragment DIGIT: [0-9];
 fragment EXPONENT: [eE] [+-]? DIGIT+;
 fragment ESCAPE: '\\' [nrt"\\];
+fragment TEXTO_QUALQUER: '\\' ~[\r\n] | ~["\\\r\n];
