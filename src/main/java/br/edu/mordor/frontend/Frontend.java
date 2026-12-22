@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.List;
 import java.util.Optional;
 import org.antlr.v4.runtime.*;
@@ -27,6 +28,17 @@ public final class Frontend {
                 caminho.toString());
     }
 
+    // O lexer reconhece as palavras reservadas em NFC e NFD na fonte original.
+    // Normalizar apenas o texto do ID preserva as strings e as posições dos tokens.
+    private static void normalizarIdentificador(Token token) {
+        if (token.getType() != MordorLexer.ID) return;
+        String original = token.getText();
+        String nome = Normalizer.normalize(original, Normalizer.Form.NFC);
+        if (!nome.equals(original)) {
+            ((WritableToken) token).setText(nome);
+        }
+    }
+
     private Inspecao processar(String texto, String arquivo) {
         ColetorErros errosLexicos = new ColetorErros(arquivo, "léxica");
         ColetorErros errosSintaticos = new ColetorErros(arquivo, "sintática");
@@ -41,6 +53,7 @@ public final class Frontend {
 
         // 2. Tokens inválidos (0b102, "abc sem fim...) também são erros léxicos.
         for (Token token : tokens.getTokens()) {
+            normalizarIdentificador(token);
             Optional<String> mensagem = ErrosLexicos.mensagem(token);
             if (mensagem.isPresent()) {
                 errosLexicos.syntaxError(lexer, token, token.getLine(),
