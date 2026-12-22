@@ -1,0 +1,24 @@
+# Produtos do build (Maven)
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# NetBeans
+nbproject/private/
+nb-configuration.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
