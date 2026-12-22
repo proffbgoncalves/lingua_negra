@@ -1,9 +1,11 @@
 lexer grammar MordorLexer;
 
 // Seções principais e estrutura
-HARDWARE: 'lûg';
+// As palavras com acento têm duas grafias em Unicode (seção 5): NFC, com a letra
+// pronta (û), e NFD, com a letra seguida da marca de acento (u + U+0302).
+HARDWARE: 'lûg' | 'lu\u0302g';
 SETUP: 'ash_durb';
-LOOP: 'durbatulûk';
+LOOP: 'durbatulûk' | 'durbatulu\u0302k';
 CONST: 'krimp';
 FUNCTION: 'durb';
 RETURN: 'thrakul';
@@ -24,7 +26,7 @@ FLOAT: 'ashum_nazg';
 TRUE: 'ash';
 FALSE: 'burzum';
 HIGH: 'burz_ash';
-LOW: 'búrz';
+LOW: 'búrz' | 'bu\u0301rz';
 
 // Controle de fluxo
 IF: 'gimb';
@@ -97,13 +99,22 @@ LBRACK: '['; RBRACK: ']';
 FLOAT_LITERAL: DECIMAL ('.' DIGIT+ EXPONENT? | EXPONENT);
 INT_LITERAL: '0b' [01]+ | '0x' [0-9a-fA-F]+ | DECIMAL;
 STRING_LITERAL: '"' (ESCAPE | ~["\\\r\n])* '"';
-ID: [a-zA-Z_] [a-zA-Z0-9_]*;
+ID: [\p{L}_] [\p{L}\p{M}0-9_]*;
 
 LINE_COMMENT: '//' ~[\r\n]* -> skip;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip;
 WS: [ \t\r\n]+ -> skip;
 
+// Entradas inválidas: ficam depois das válidas, que ganham quando o tamanho é igual.
+// Assim, 0b102 vira um token inválido só, e não 0b10 e 2 (seção 26.1 do enunciado).
+// As mensagens de erro ficam em Java, na classe ErrosLexicos.
+NUMERO_INVALIDO: (DIGIT | DECIMAL ('.' DIGIT+)? [eE] [+-] DIGIT+) [\p{L}\p{M}0-9_.]+;
+ESCAPE_INVALIDO: '"' TEXTO_QUALQUER* '"';
+STRING_ABERTA: '"' TEXTO_QUALQUER*;
+COMENTARIO_ABERTO: '/*' (~'*' | '*'+ ~[*/])* '*'*;
+
 fragment DECIMAL: '0' | [1-9] DIGIT*;
 fragment DIGIT: [0-9];
 fragment EXPONENT: [eE] [+-]? DIGIT+;
 fragment ESCAPE: '\\' [nrt"\\];
+fragment TEXTO_QUALQUER: '\\' ~[\r\n] | ~["\\\r\n];
