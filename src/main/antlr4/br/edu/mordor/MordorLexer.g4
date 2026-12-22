@@ -97,7 +97,7 @@ LBRACK: '['; RBRACK: ']';
 FLOAT_LITERAL: DECIMAL ('.' DIGIT+ EXPONENT? | EXPONENT);
 INT_LITERAL: '0b' [01]+ | '0x' [0-9a-fA-F]+ | DECIMAL;
 STRING_LITERAL: '"' (ESCAPE | ~["\\\r\n])* '"';
-ID: [a-zA-Z_] [a-zA-Z0-9_]*;
+ID: [\p{L}_] [\p{L}\p{M}0-9_]*;
 
 LINE_COMMENT: '//' ~[\r\n]* -> skip;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip;
