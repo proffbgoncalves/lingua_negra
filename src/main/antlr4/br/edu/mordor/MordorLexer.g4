@@ -1,9 +1,11 @@
 lexer grammar MordorLexer;
 
 // Seções principais e estrutura
-HARDWARE: 'lûg';
+// As palavras com acento têm duas grafias em Unicode (seção 5): NFC, com a letra
+// pronta (û), e NFD, com a letra seguida da marca de acento (u + U+0302).
+HARDWARE: 'lûg' | 'lu\u0302g';
 SETUP: 'ash_durb';
-LOOP: 'durbatulûk';
+LOOP: 'durbatulûk' | 'durbatulu\u0302k';
 CONST: 'krimp';
 FUNCTION: 'durb';
 RETURN: 'thrakul';
@@ -24,7 +26,7 @@ FLOAT: 'ashum_nazg';
 TRUE: 'ash';
 FALSE: 'burzum';
 HIGH: 'burz_ash';
-LOW: 'búrz';
+LOW: 'búrz' | 'bu\u0301rz';
 
 // Controle de fluxo
 IF: 'gimb';
