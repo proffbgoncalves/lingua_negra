@@ -206,15 +206,11 @@ expressaoOu
     ;
 
 expressaoE
-    : expressaoIgualdade (AND expressaoIgualdade)*
-    ;
-
-expressaoIgualdade
-    : expressaoRelacional ((EQ | NEQ) expressaoRelacional)?
+    : expressaoRelacional (AND expressaoRelacional)*
     ;
 
 expressaoRelacional
-    : expressaoAditiva ((LT | LE | GT | GE) expressaoAditiva)?
+    : expressaoAditiva ((LT | LE | GT | GE | EQ | NEQ) expressaoAditiva)?
     ;
 
 expressaoAditiva
