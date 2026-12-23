@@ -21,6 +21,7 @@ public final class AnaliseSemantica {
             if (!analise.sucesso()) break;
             verificador.accept(analise);
         }
+        analise.concluida = analise.sucesso();
         return analise;
     }
 }
