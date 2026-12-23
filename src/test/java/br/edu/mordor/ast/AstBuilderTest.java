@@ -165,4 +165,59 @@ class AstBuilderTest {
             assertEquals(!passo.isEmpty(), para.atualizacao().isPresent());
         }
     }
+
+    private String atribuido(Bloco bloco) {
+        return literal(((Atribuicao) bloco.comandos().getFirst()).valor());
+    }
+
+    @Test
+    void ramosEVinculoUl() {
+        var cmds = loop("""
+                gimb x < 3 ishi { a = 1; } gimb_burz ishi { a = 2; }
+                gimb gimbatul ul recebido ishi { thrak thrak_ash recebido; }
+                """).comandos();
+        var se = (Se) cmds.getFirst();
+        assertEquals(OpBinaria.MENOR, ((Binaria) se.condicao()).operador());
+        assertEquals("1", atribuido(se.entao()));
+        assertEquals("2", atribuido(se.senao().orElseThrow()));
+        assertTrue(se.vinculoUl().isEmpty());
+        var comNome = (Se) cmds.getLast();
+        assertEquals(Optional.of("recebido"), comNome.vinculoUl());
+        assertInstanceOf(LeituraSerial.class, comNome.condicao());
+        assertTrue(comNome.senao().isEmpty());
+        assertEquals("recebido", ((Nome) ((Impressao) comNome.entao().comandos().getFirst()).valor()).nome());
+    }
+
+    @Test
+    void casosEmOrdemEPadraoOpcional() {
+        var cmds = loop("""
+                gimbul x ishi {
+                    gimb_ash 2 ishi { a = 4; }
+                    gimb_ash 1 ishi { a = 5; }
+                    gimb_burz ishi { a = 6; }
+                }
+                gimbul y ishi { gimb_ash 7 ishi {} }
+                """).comandos();
+        var escolha = (Selecao) cmds.getFirst();
+        assertEquals("x", ((Nome) escolha.seletor()).nome());
+        assertEquals(List.of("2","1"), escolha.casos().stream().map(c -> literal(c.valor())).toList());
+        assertEquals(List.of("4","5"), escolha.casos().stream().map(c -> atribuido(c.corpo())).toList());
+        assertEquals("6", atribuido(escolha.padrao().orElseThrow()));
+        var simples = (Selecao) cmds.getLast();
+        assertEquals(1, simples.casos().size());
+        assertTrue(simples.padrao().isEmpty());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"sintaxe/01-expressoes", "sintaxe/02-rotinas", "sintaxe/03-decisoes",
+            "sintaxe/04-lacos", "sintaxe/05-recursos", "enunciado/media", "enunciado/rotinas", "enunciado/completo"})
+    void constroiProgramasAnteriores(String exemplo) throws IOException {
+        var partes = exemplo.split("/");
+        var arquivo = Path.of("src/test/resources", partes[0], "validos", partes[1] + ".mrd");
+        var r = frontend.analisar(arquivo);
+        assertTrue(r.sucesso());
+        var ast = builder.visitPrograma(r.arvore());
+        assertFalse(ast.loop().comandos().isEmpty() && ast.setup().comandos().isEmpty() && ast.rotinas().isEmpty());
+        assertTrue(ImpressoraAst.formatar(ast).startsWith("Programa @"));
+    }
 }

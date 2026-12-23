@@ -1,5 +1,7 @@
 package br.edu.mordor;
 
+import br.edu.mordor.ast.AstBuilder;
+import br.edu.mordor.ast.ImpressoraAst;
 import br.edu.mordor.frontend.Frontend;
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
@@ -14,8 +16,8 @@ public class Main {
 
     static int executar(String[] args) {
         if (args.length != 2 || !("--tokens".equals(args[0])
-                || "--arvore".equals(args[0]))) {
-            System.err.println("Uso: (--tokens | --arvore) arquivo.mrd");
+                || "--arvore".equals(args[0]) || "--ast".equals(args[0]))) {
+            System.err.println("Uso: (--tokens | --arvore | --ast) arquivo.mrd");
             return 2;
         }
         try {
@@ -30,6 +32,9 @@ public class Main {
                     System.out.printf("%s %s %d:%d%n", tipo, t.getText(),
                             t.getLine(), t.getCharPositionInLine());
                 }
+            } else if (r.sucesso() && "--ast".equals(args[0])) {
+                var programa = new AstBuilder().visitPrograma(r.arvore());
+                System.out.print(ImpressoraAst.formatar(programa));
             } else if (r.sucesso()) {
                 System.out.println(r.arvore().toStringTree(dados.parser()));
             }

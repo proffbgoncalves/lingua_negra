@@ -409,4 +409,23 @@ public final class AstBuilder extends MordorParserBaseVisitor<No> {
     public Retorno visitComandoReturn(ComandoReturnContext ctx) {
         return new Retorno(opcional(ctx.expressao()), origem(ctx));
     }
+
+    @Override
+    public Se visitComandoIf(ComandoIfContext ctx) {
+        var vinculo = Optional.ofNullable(ctx.ID()).map(TerminalNode::getText);
+        var senao = Optional.ofNullable(ctx.bloco(1)).map(this::visitBloco);
+        return new Se(visitExpressao(ctx.expressao()), vinculo, visitBloco(ctx.bloco(0)), senao, origem(ctx));
+    }
+
+    @Override
+    public Selecao visitComandoSwitch(ComandoSwitchContext ctx) {
+        var casos = ctx.casoSwitch().stream().map(this::visitCasoSwitch).toList();
+        var padrao = Optional.ofNullable(ctx.defaultSwitch()).map(c -> visitBloco(c.bloco()));
+        return new Selecao(visitExpressao(ctx.expressao()), casos, padrao, origem(ctx));
+    }
+
+    @Override
+    public Caso visitCasoSwitch(CasoSwitchContext ctx) {
+        return new Caso(visitExpressao(ctx.expressao()), visitBloco(ctx.bloco()), origem(ctx));
+    }
 }
