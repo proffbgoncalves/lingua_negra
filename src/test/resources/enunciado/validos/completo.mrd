@@ -1,0 +1,57 @@
+lûg ishi { // Inicia as declarações de recursos da placa.
+    thrakat led = nazg(13) : búrz; // Saída 13, inicialmente baixa.
+} // Encerra as declarações de recursos.
+
+krimp ashuk limite = 3; // Constante sem sinal de 8 bits, com valor 3.
+
+durb ashuk somar(ashuk primeiro, ashuk segundo) ishi { // Recebe dois valores.
+    thrakul primeiro + segundo; // Retorna a soma dos argumentos.
+} // Encerra a função somar.
+
+durb durb_burz mostrar(ashuk valor) ishi { // Procedimento sem valor de retorno.
+    thrak thrak_nazgul valor; // Imprime o número e uma quebra de linha LF.
+} // Encerra o procedimento mostrar.
+
+ash_durb ishi { // Executa uma vez, ao iniciar o programa.
+    ash_nazg 9600; // Inicializa a comunicação serial a 9600 baud.
+} // Encerra a inicialização.
+
+durbatulûk ishi { // Repete este bloco enquanto a placa estiver funcionando.
+    [ashuk; 3] valores = [1, 2, 3]; // Cria um vetor com três elementos.
+
+    durb_nazg (ashuk indice = 0; // Inicializa o índice do laço em zero.
+         indice < limite; // Repete enquanto o índice for menor que 3.
+         indice = indice + 1) ishi { // Incrementa após cada iteração.
+        gimb indice == 1 ishi { // Verifica se chegou ao segundo elemento.
+            thrak_durb; // Pula o restante; segue para o incremento.
+        } // Encerra a condição.
+        thrak mostrar(valores[indice]); // Imprime o elemento: 1 ou 3.
+    } // Encerra o laço de percurso do vetor.
+
+    ashuk valor = somar(1, 1); // Chama somar e guarda o resultado 2.
+
+    gimbul valor ishi { // Seleciona um caso conforme o valor calculado.
+        gimb_ash 2 ishi { // Executa este caso quando valor for igual a 2.
+            thrak thrak_burzash burz_ash ul led; // Coloca a saída do LED em nível alto.
+        } // Encerra o caso; não passa para o próximo.
+        gimb_burz ishi { // Executaria se nenhum caso correspondesse.
+            thrak thrak_burzash búrz ul led; // Coloca a saída em nível baixo.
+        } // Encerra o caso padrão.
+    } // Encerra a seleção.
+
+
+    durb_at ishi { // Executa o corpo antes de testar a condição.
+        valor = valor - 1; // Reduz valor: primeiro para 1, depois 0.
+    } durb_gimb valor > 0; // Repete somente enquanto valor for positivo.
+
+    durb_gimb ash ishi { // Inicia um laço cuja condição é sempre verdadeira.
+        thrak mostrar(valor); // Imprime 0, que resultou do laço anterior.
+        krimp_durb; // Sai imediatamente deste laço.
+    } // Encerra o laço interrompido por krimp_durb.
+
+    durb_ash 2 ishi { // Executa o corpo exatamente duas vezes.
+        thrak thrak_nazgul "Ola"; // Imprime Ola seguido de LF.
+    } // Encerra a repetição contada.
+
+    thrak krimp_nazg nazgum(1, 1); // Aguarda 1/1 segundo, isto é, 1000 ms.
+} // Encerra o ciclo; durbatulûk será executado novamente.

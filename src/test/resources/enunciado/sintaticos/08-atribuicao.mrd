@@ -1,0 +1,6 @@
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk valor = 0;
+    thrak valor = 1;
+}

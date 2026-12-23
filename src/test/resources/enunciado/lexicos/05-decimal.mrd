@@ -1,0 +1,5 @@
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashum_nazg valor = 1.2.3;
+}
