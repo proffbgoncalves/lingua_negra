@@ -1,0 +1,17 @@
+lûg ishi {}
+
+durb ashuk dobro(ashuk n) ishi {
+    thrakul n * 2;
+}
+
+ash_durb ishi {
+    ash_nazg 9600;
+}
+
+durbatulûk ishi {
+    ashuk valor = 2 + 3 * 4;
+    durb_ash 2 ishi {
+        valor = dobro(valor);
+        thrak thrak_nazgul valor;
+    }
+}
