@@ -1,0 +1,11 @@
+lûg ishi {}
+ash_durb ishi { ash_nazg 9600; }
+durbatulûk ishi {
+    ashuk a = 1;
+    gimb a < 2 ishi { a = 2; } gimb_burz ishi { a = 0; }
+    gimb gimbatul ul recebido ishi { thrak thrak_ash recebido; }
+    gimbul a ishi {
+        gimb_ash 1 ishi { a = 2; }
+        gimb_burz ishi { a = 0; }
+    }
+}

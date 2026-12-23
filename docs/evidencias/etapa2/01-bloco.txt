@@ -1,0 +1,1 @@
+src\test\resources\sintaxe\invalidos\01-bloco.mrd:2:9 [sintática] missing 'ishi' at '{'

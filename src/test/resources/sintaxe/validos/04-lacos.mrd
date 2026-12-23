@@ -1,0 +1,13 @@
+lûg ishi {}
+ashuk passo = 0;
+durb durb_burz avancar() ishi { passo = passo + 1; }
+ash_durb ishi {}
+durbatulûk ishi {
+    durb_gimb ash ishi { krimp_durb; }
+    durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi { thrak_durb; }
+    durb_at ishi {} durb_gimb burzum;
+    durb_ash 2 ishi {}
+    durb_nazg (;;) ishi { krimp_durb; }
+    durb_nazg (passo = 0; passo < 2; passo = passo + 1) ishi {}
+    durb_nazg (thrak avancar(); passo < 4; thrak avancar()) ishi {}
+}
