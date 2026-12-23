@@ -1,0 +1,23 @@
+// Função com retorno em todos os caminhos e procedimento que recebe um recurso.
+lûg ishi {
+    thrakat led = nazg(13) : búrz;
+}
+durb ashum maior(ashum a, ashum b) ishi {
+    gimb a > b ishi {
+        thrakul a;
+    } gimb_burz ishi {
+        thrakul b;
+    }
+}
+durb durb_burz mostrar(thrakat saida, ashburz ligado) ishi {
+    gimb ligado ishi {
+        thrak thrak_burzash burz_ash ul saida;
+        thrakul;
+    }
+    thrak thrak_burzash búrz ul saida;
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashum resultado = maior(-3, 7);
+    thrak mostrar(led, resultado == 7);
+}

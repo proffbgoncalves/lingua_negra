@@ -1,0 +1,9 @@
+// A função dobro recebe ashuk, e não um valor lógico.
+lûg ishi {}
+durb ashuk dobro(ashuk n) ishi {
+    thrakul n * 2;
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk resultado = dobro(ash);
+}

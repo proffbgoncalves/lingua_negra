@@ -1,0 +1,12 @@
+// As duas rotinas chamam uma à outra.
+lûg ishi {}
+durb durb_burz ida() ishi {
+    thrak volta();
+}
+durb durb_burz volta() ishi {
+    thrak ida();
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    thrak ida();
+}

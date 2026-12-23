@@ -1,0 +1,11 @@
+// A função não retorna quando n é maior que 10.
+lûg ishi {}
+durb ashuk limitar(ashuk n) ishi {
+    gimb n <= 10 ishi {
+        thrakul n;
+    }
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk x = limitar(5);
+}

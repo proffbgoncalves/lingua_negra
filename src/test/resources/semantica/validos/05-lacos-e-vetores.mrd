@@ -1,0 +1,28 @@
+// Os quatro laços, os dois saltos e índices constantes nos limites do vetor.
+lûg ishi {}
+[ashuk; 3] valores = [10, 20, 30];
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk total = 0;
+    durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi {
+        gimb i == 1 ishi {
+            thrak_durb;
+        }
+        total = total + valores[i];
+    }
+    durb_gimb total > 0 ishi {
+        total = total - 1;
+        gimbul total ishi {
+            gimb_ash 5 ishi {
+                krimp_durb;
+            }
+        }
+    }
+    durb_at ishi {
+        total = total + 1;
+    } durb_gimb total < 3;
+    durb_ash 0 ishi {
+        valores[0] = total;
+    }
+    valores[2] = 0;
+}

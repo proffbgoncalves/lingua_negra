@@ -1,0 +1,16 @@
+// Instantes globais iniciados logo depois da serial, e a diferença entre eles como duração.
+lûg ishi {}
+nazgum<gimb_nazgum> anterior;
+nazgum<gimb_nazgum> inicio;
+krimp nazgum intervalo = nazgum(1, 1);
+ash_durb ishi {
+    ash_nazg 9600;
+    anterior = gimb_nazgum;
+    inicio = anterior;
+}
+durbatulûk ishi {
+    gimb gimb_nazgum - anterior >= intervalo ishi {
+        anterior = gimb_nazgum;
+        thrak thrak_nazgul "Um segundo";
+    }
+}

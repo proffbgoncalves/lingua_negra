@@ -1,0 +1,7 @@
+// A variável i só existe dentro do laço.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi {}
+    ashuk ultimo = i;
+}
