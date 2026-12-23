@@ -36,6 +36,104 @@ de `ID`: `durb` é `FUNCTION`, mas `durbar` é um identificador.
 
 O sinal negativo não faz parte do numeral: `1-2` gera `INT_LITERAL`, `MINUS` e `INT_LITERAL`.
 
+## Vocabulário
+
+As 59 palavras reservadas, com o token de cada uma e a ideia equivalente em outras linguagens:
+
+**Estrutura**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `lûg` | `HARDWARE` | bloco dos recursos da placa |
+| `ash_durb` | `SETUP` | bloco executado uma vez, no início |
+| `durbatulûk` | `LOOP` | bloco repetido enquanto a placa estiver ligada |
+| `ishi` | `IN` | vem antes da `{` de um bloco |
+| `krimp` | `CONST` | declara uma constante |
+| `durb` | `FUNCTION` | declara uma função ou um procedimento |
+| `thrakul` | `RETURN` | retorna de uma rotina |
+
+**Tipos**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `ashum` | `INT_TYPE` | inteiro com sinal; 32 bits se a largura não for informada |
+| `ashuk` | `BYTE_TYPE` | inteiro sem sinal; 8 bits se a largura não for informada |
+| `ashum_nazg` | `FLOAT` | número com casas decimais |
+| `ashburz` | `BOOL_TYPE` | verdadeiro ou falso |
+| `burzash` | `LEVEL_TYPE` | nível de um pino: alto ou baixo |
+| `nazgum` | `TIME_TYPE` | duração |
+| `nazg_ul` | `TEXT_TYPE` | texto |
+| `ashuk_burz` | `OPTIONAL_BYTE_TYPE` | byte que pode não existir, como na leitura da serial |
+| `durb_burz` | `VOID` | rotina que não devolve valor |
+
+**Valores**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `ash` | `TRUE` | verdadeiro |
+| `burzum` | `FALSE` | falso |
+| `burz_ash` | `HIGH` | nível alto |
+| `búrz` | `LOW` | nível baixo |
+
+**Decisões e laços**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `gimb` | `IF` | se |
+| `gimb_burz` | `ELSE` | senão; também é o caso padrão de `gimbul` |
+| `gimbul` | `SWITCH` | seleção entre casos |
+| `gimb_ash` | `CASE` | um caso da seleção |
+| `durb_gimb` | `WHILE` | enquanto |
+| `durb_at` | `DO` | faça ... enquanto |
+| `durb_nazg` | `FOR` | laço com início, condição e atualização |
+| `durb_ash` | `REPEAT` | repete um número de vezes |
+| `krimp_durb` | `BREAK` | sai do laço |
+| `thrak_durb` | `CONTINUE` | vai para a próxima repetição |
+
+**Operadores lógicos e de bits**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `agh` | `AND` | e |
+| `agh_ash` | `OR` | ou |
+| `agh_burz` | `NOT` | não |
+| `aghuk` | `BIT_AND` | e, bit a bit |
+| `aghuk_ash` | `BIT_OR` | ou, bit a bit |
+| `aghuk_burz` | `BIT_XOR` | ou exclusivo, bit a bit |
+| `burzuk` | `BIT_NOT` | inverte os bits |
+| `thrakuk` | `SHIFT_LEFT` | desloca os bits para a esquerda |
+| `gimbuk` | `SHIFT_RIGHT` | desloca os bits para a direita |
+
+**Recursos da placa**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `nazg` | `DIGITAL_PIN` | pino digital, como `nazg(13)` |
+| `nazg_ashum` | `ANALOG_PIN` | canal analógico, como `nazg_ashum(0)` |
+| `gimbat` | `INPUT` | entrada digital |
+| `gimbat_ash` | `INPUT_PULLUP` | entrada digital com resistor de pull-up |
+| `gimbat_ashum` | `ANALOG_INPUT` | entrada analógica |
+| `thrakat` | `OUTPUT` | saída digital |
+| `thrakat_ashuk` | `PWM_OUTPUT` | saída PWM |
+
+**Ações e leituras**
+
+| Palavra | Token | Significado |
+|---|---|---|
+| `thrak` | `ACTION` | vem antes de uma ação ou da chamada de um procedimento |
+| `ul` | `TO` | indica o destino da escrita digital; em `gimb`, dá nome ao byte lido |
+| `thrak_burzash` | `DIGITAL_WRITE` | escreve um nível em uma saída digital |
+| `thrak_ashuk` | `ANALOG_WRITE` | escreve um valor em uma saída PWM |
+| `gimb_burzash` | `DIGITAL_READ` | lê uma entrada digital |
+| `gimb_ashum` | `ANALOG_READ` | lê uma entrada analógica |
+| `krimp_nazg` | `DELAY` | espera uma duração |
+| `gimb_nazgum` | `MILLIS` | instante atual, em milissegundos |
+| `ash_nazg` | `SERIAL_BEGIN` | inicia a serial |
+| `thrak_nazg` | `SERIAL_PRINT` | imprime |
+| `thrak_nazgul` | `SERIAL_PRINTLN` | imprime e quebra a linha |
+| `thrak_ash` | `SERIAL_WRITE` | envia um byte sem formatação |
+| `gimbatul` | `SERIAL_READ` | lê um byte da serial, se houver |
+
 ## UTF-8, acentos, NFC e NFD
 
 O arquivo é lido em UTF-8. Uma letra acentuada pode ser escrita de duas formas em Unicode:
@@ -50,8 +148,8 @@ As duas aparecem iguais na tela, então o lexer precisa aceitar ambas:
 - O texto **não é normalizado** antes do lexer. Assim, o conteúdo das strings não muda, e a coluna
   corresponde ao arquivo original.
 
-O lexema guarda a forma que estava no arquivo. Para comparar dois identificadores, como prevê a
-seção 5, a análise de nomes (Etapa 4) deve converter os dois para NFC.
+Para comparar dois identificadores, como prevê a seção 5, o `Frontend` converte o texto de cada `ID`
+para NFC logo depois do lexer. Os outros tokens guardam a forma que estava no arquivo.
 
 As formas sem acento `lug`, `durbatuluk` e `burz` são identificadores comuns, e não palavras reservadas.
 
@@ -154,3 +252,21 @@ Cada trecho fica na linha 2 de um programa válido. Todos devem gerar um único 
 | `ashum_nazg valor = .5;` | 2:19 | token recognition error at: '.' |
 
 Há também um teste com dois erros no mesmo arquivo (`007` e `"abc`), que confere se os dois são informados.
+
+## Como alterar
+
+**Para adicionar uma palavra reservada**, em `MordorLexer.g4`:
+
+1. Crie a regra antes de `ID`. Se ela ficar depois, a palavra será lida como um identificador.
+2. Se a palavra tiver acento, escreva as duas grafias, como em `HARDWARE: 'lûg' | 'lu\u0302g';`.
+3. Inclua a palavra em `LexerValidoTest` e no vocabulário deste documento.
+4. Use o token no parser. Veja a [etapa 2](etapa2-sintaxe.md#como-alterar).
+
+Uma palavra nova deixa de poder ser usada como nome de variável. Confira se os programas de exemplo
+não a usam.
+
+**Para rejeitar uma escrita inválida com uma mensagem própria:**
+
+1. Crie um token para ela no fim da gramática, depois das entradas válidas.
+2. Defina a mensagem em `ErrosLexicos.java`.
+3. Teste a mensagem, a linha e a coluna em `LexerErroTest`.

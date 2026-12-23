@@ -14,6 +14,52 @@ mvn exec:java "-Dexec.args=--arvore src/test/resources/sintaxe/validos/01-expres
 
 No NetBeans 32, clique no projeto e use **Run Maven → Other Goals**. Informe `clean test` em Goals. Para exibir a árvore, use `exec:java` em Goals e `exec.args=--arvore exemplos/minimo.mrd` em Properties. As classes geradas pelo plugin ANTLR ficam em `target/generated-sources/antlr4`.
 
+## Estrutura da gramática
+
+A gramática fica em `src/main/antlr4/br/edu/mordor/MordorParser.g4`. Um programa tem sempre esta ordem:
+
+```
+lûg ishi { recursos da placa }
+constantes e variáveis globais
+funções e procedimentos
+ash_durb ishi { executado uma vez }
+durbatulûk ishi { repetido }
+```
+
+| Parte | Regras principais |
+|---|---|
+| Programa | `programa`, `blocoLug`, `blocoSetup`, `blocoLoop` |
+| Recursos | `declaracaoRecurso`, `tipoRecurso`, `pino` |
+| Globais | `declaracaoConstante`, `declaracaoVariavelGlobal` |
+| Rotinas | `declaracaoFuncao`, `declaracaoProcedimento`, `parametro` |
+| Tipos | `tipo`, `tipoComLargura`, `tipoBase` |
+| Comandos | `bloco`, `comando` e uma regra para cada comando |
+| Expressões | de `expressao` a `expressaoPrimaria`, uma regra para cada nível de precedência |
+
+### Como escrever cada construção
+
+| Construção | Exemplo |
+|---|---|
+| Saída, com valor inicial | `thrakat led = nazg(13) : búrz;` |
+| Entrada | `gimbat botao = nazg(2);` |
+| Constante | `krimp ashuk limite = 3;` |
+| Variável | `ashum<16> x = 10;` |
+| Vetor | `[ashuk; 3] v = [1, 2, 3];` |
+| Função | `durb ashuk dobro(ashuk n) ishi { thrakul n * 2; }` |
+| Procedimento | `durb durb_burz mostrar(ashuk n) ishi { thrak thrak_nazgul n; }` |
+| Chamada de procedimento | `thrak mostrar(5);` |
+| Atribuição | `v[0] = 7;` |
+| Decisão | `gimb x > 5 ishi { x = 0; } gimb_burz ishi { x = 1; }` |
+| Leitura da serial | `gimb gimbatul ul lido ishi { thrak thrak_ash lido; }` |
+| Seleção | `gimbul v[0] ishi { gimb_ash 7 ishi { x = 2; } gimb_burz ishi { x = 3; } }` |
+| Enquanto | `durb_gimb x > 0 ishi { x = x - 1; }` |
+| Faça enquanto | `durb_at ishi { x = x + 1; } durb_gimb x < 3;` |
+| Laço com contador | `durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi { v[i] = 0; }` |
+| Repetição | `durb_ash 2 ishi { thrak mostrar(1); }` |
+| Espera de meio segundo | `thrak krimp_nazg nazgum(1, 2);` |
+| Bits, com largura | `v[1] = aghuk<8>(v[0], 0x0F);` |
+| Conversão | `ashum y = ashum(v[0]);` |
+
 ## Precedência e conversões
 
 | Prioridade, da maior à menor | Construções |
@@ -46,3 +92,25 @@ Os arquivos ficam em `src/test/resources/sintaxe/{validos,invalidos}`. Os cinco 
 | 05-thrak | Rejeitar ação vazia | [4:9](evidencias/etapa2/05-thrak.txt) |
 
 Os testes adicionais cobrem comparações mistas, larguras inválidas e ausência de `ishi` em funções, casos e laços.
+
+## Como alterar
+
+**Para adicionar um comando**, em `MordorParser.g4`:
+
+1. Crie os tokens no lexer, se for preciso. Veja a [etapa 1](etapa1-lexico.md#como-alterar).
+2. Crie a regra e inclua-a nas alternativas de `comando`.
+3. Crie o nó e o método `visit...` na AST. Veja a [etapa 3](etapa3-ast.md#como-alterar). Sem eles, a
+   opção `--arvore` funciona, mas `--ast` e `--verificar` param com uma exceção.
+4. Teste um programa aceito e um rejeitado, com a posição do erro.
+
+**Para adicionar um operador**, inclua-o na regra do nível de precedência dele. Quanto mais perto de
+`expressaoPrimaria`, mais cedo ele é calculado. Se for binário, trate-o também em `AstBuilder.dobra`.
+
+O parser só confere a forma. Regras que dependem de tipos, nomes ou valores pertencem à
+[etapa 4](etapa4-semantica.md).
+
+| Testes | O que conferem |
+|---|---|
+| `SintaxeValidaTest`, `SintaxeInvalidaTest` | os dez programas da tabela acima |
+| `RegrasSintaticasTest` | regras específicas, como blocos sem `ishi` e comparações encadeadas |
+| `ConversaoTest` | conversões com e sem largura |
