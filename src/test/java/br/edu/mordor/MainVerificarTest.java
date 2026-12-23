@@ -14,12 +14,12 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MainVerificarTest {
-    private record Execucao(int codigo, String saida, String erros) {}
+    record Execucao(int codigo, String saida, String erros) {}
 
     @TempDir
     Path pasta;
 
-    private static Execucao executar(String... args) {
+    static Execucao executar(String... args) {
         var out = System.out;
         var err = System.err;
         var texto = new ByteArrayOutputStream();
