@@ -1,0 +1,36 @@
+// Demonstra o que a AST anotada registra em expressões, decisões, laços e chamadas.
+lûg ishi {
+    thrakat led = nazg(13) : búrz;
+}
+
+krimp ashuk limite = 2 + 3;
+[ashuk; 3] valores = [10, 20, 30];
+
+durb ashuk maior(ashuk a, ashuk b) ishi {
+    gimb a > b ishi {
+        thrakul a;
+    }
+    thrakul b;
+}
+
+ash_durb ishi {}
+
+durbatulûk ishi {
+    ashum total = 0;
+    durb_nazg (ashuk i = 0; i < 3; i = i + 1) ishi {
+        gimbul valores[i] ishi {
+            gimb_ash 20 ishi {
+                thrak_durb;
+            }
+            gimb_ash 30 ishi {
+                krimp_durb;
+            }
+        }
+        valores[i] = maior(valores[i], limite);
+        total = total + ashum(valores[i]);
+    }
+    gimb total > 0 agh total < 100 ishi {
+        thrak thrak_burzash burz_ash ul led;
+        thrak krimp_nazg nazgum(1, 2);
+    }
+}

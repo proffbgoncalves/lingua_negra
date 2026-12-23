@@ -5,18 +5,25 @@ import br.edu.mordor.ast.Ast.Posicao;
 import java.lang.reflect.RecordComponent;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 public final class ImpressoraAst {
     private ImpressoraAst() {}
 
     public static String formatar(No raiz) {
+        return formatar(raiz, no -> "");
+    }
+
+    /** Acrescenta o texto de {@code detalhes} ao fim da linha de cada nó. */
+    public static String formatar(No raiz, Function<No, String> detalhes) {
         var saida = new StringBuilder();
-        imprimir(saida, raiz, "", "");
+        imprimir(saida, raiz, "", "", detalhes);
         return saida.toString();
     }
 
     // A ordem dos componentes dos records mantém a ordem dos filhos na saída.
-    private static void imprimir(StringBuilder saida, No no, String margem, String papel) {
+    private static void imprimir(StringBuilder saida, No no, String margem, String papel,
+            Function<No, String> detalhes) {
         var classe = no.getClass();
         saida.append(margem).append(papel).append(classe.getSimpleName())
                 .append(" @").append(no.posicao().linha()).append(':').append(no.posicao().coluna());
@@ -37,8 +44,8 @@ public final class ImpressoraAst {
                 saida.append(' ').append(nome).append('=').append(valor);
             }
         }
-        saida.append('\n');
-        filhos.forEach((nome, filho) -> imprimir(saida, filho, margem + "  ", nome + ": "));
+        saida.append(detalhes.apply(no)).append('\n');
+        filhos.forEach((nome, filho) -> imprimir(saida, filho, margem + "  ", nome + ": ", detalhes));
     }
 
     private static Object ler(RecordComponent campo, No no) {
