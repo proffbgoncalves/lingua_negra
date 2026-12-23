@@ -3,21 +3,24 @@ package br.edu.mordor;
 import br.edu.mordor.ast.AstBuilder;
 import br.edu.mordor.ast.ImpressoraAst;
 import br.edu.mordor.frontend.Frontend;
+import br.edu.mordor.semantica.AnaliseSemantica;
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.Set;
 import org.antlr.v4.runtime.Token;
 
 public class Main {
+    private static final Set<String> OPCOES = Set.of("--tokens", "--arvore", "--ast", "--verificar");
+
     public static void main(String[] args) {
         int codigo = executar(args);
         if (codigo != 0) System.exit(codigo);
     }
 
     static int executar(String[] args) {
-        if (args.length != 2 || !("--tokens".equals(args[0])
-                || "--arvore".equals(args[0]) || "--ast".equals(args[0]))) {
-            System.err.println("Uso: (--tokens | --arvore | --ast) arquivo.mrd");
+        if (args.length != 2 || !OPCOES.contains(args[0])) {
+            System.err.println("Uso: (--tokens | --arvore | --ast | --verificar) arquivo.mrd");
             return 2;
         }
         try {
@@ -35,6 +38,12 @@ public class Main {
             } else if (r.sucesso() && "--ast".equals(args[0])) {
                 var programa = new AstBuilder().visitPrograma(r.arvore());
                 System.out.print(ImpressoraAst.formatar(programa));
+            } else if (r.sucesso() && "--verificar".equals(args[0])) {
+                var programa = new AstBuilder().visitPrograma(r.arvore());
+                var analise = AnaliseSemantica.analisar(Path.of(args[1]).toString(), programa);
+                analise.erros().forEach(System.err::println);
+                if (!analise.sucesso()) return 1;
+                System.out.println("Nenhum erro encontrado.");
             } else if (r.sucesso()) {
                 System.out.println(r.arvore().toStringTree(dados.parser()));
             }
