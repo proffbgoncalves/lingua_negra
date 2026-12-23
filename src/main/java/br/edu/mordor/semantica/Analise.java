@@ -24,6 +24,8 @@ public final class Analise {
     final Map<No, TipoSemantico> tipos = new IdentityHashMap<>();
     final Map<No, Object> valores = new IdentityHashMap<>();
     final Map<Comando, Comando> destinos = new IdentityHashMap<>();
+    // Verdadeiro só depois que todos os verificadores terminam sem erros.
+    boolean concluida;
 
     Analise(String arquivo, Programa programa) {
         this.arquivo = arquivo;
