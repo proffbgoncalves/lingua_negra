@@ -1,3 +1,0 @@
-src\test\resources\sintaxe\invalidos\03-gimb.mrd:4:4 [sintática] extraneous input 'ishi' expecting {'krimp', 'thrakul', 'ashum', 'ashuk', 'ashburz', 'burzash', 'nazgum', 'nazg_ul', 'ashuk_burz', 'ashum_nazg', 'gimb', 'gimbul', 'durb_gimb', 'durb_ash', 'durb_at', 'durb_nazg', 'krimp_durb', 'thrak_durb', 'thrak', '}', '[', ID}
-src\test\resources\sintaxe\invalidos\03-gimb.mrd:4:18 [sintática] mismatched input '{' expecting {'ishi', 'ul'}
-src\test\resources\sintaxe\invalidos\03-gimb.mrd:5:0 [sintática] extraneous input '}' expecting <EOF>

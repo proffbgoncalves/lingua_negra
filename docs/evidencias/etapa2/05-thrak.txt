@@ -1,1 +1,0 @@
-src\test\resources\sintaxe\invalidos\05-thrak.mrd:4:9 [sintática] mismatched input ';' expecting {'thrak_burzash', 'thrak_ashuk', 'krimp_nazg', 'thrak_nazg', 'thrak_nazgul', 'thrak_ash', ID}

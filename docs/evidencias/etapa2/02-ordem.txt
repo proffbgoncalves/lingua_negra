@@ -1,1 +1,0 @@
-src\test\resources\sintaxe\invalidos\02-ordem.mrd:2:0 [sintática] mismatched input 'durbatulûk' expecting {'ash_durb', 'krimp', 'durb', 'ashum', 'ashuk', 'ashburz', 'burzash', 'nazgum', 'nazg_ul', 'ashuk_burz', 'ashum_nazg', '['}
