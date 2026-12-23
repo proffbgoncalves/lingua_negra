@@ -1,0 +1,7 @@
+// Os índices de um vetor de tamanho 3 vão de 0 a 2.
+lûg ishi {}
+[ashuk; 3] valores = [1, 2, 3];
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk x = valores[3];
+}

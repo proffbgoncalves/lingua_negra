@@ -1,0 +1,6 @@
+// Um terço de segundo não resulta em milissegundos inteiros.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    thrak krimp_nazg nazgum(1, 3);
+}

@@ -1,0 +1,9 @@
+// Um bloco interno não pode declarar de novo um nome visível.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk valor = 1;
+    gimb ash ishi {
+        ashum valor = 2;
+    }
+}

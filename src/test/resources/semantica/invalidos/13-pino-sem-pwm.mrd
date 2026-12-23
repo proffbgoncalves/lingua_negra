@@ -1,0 +1,6 @@
+// O pino 20 não tem PWM.
+lûg ishi {
+    thrakat_ashuk motor = nazg(20) : 0;
+}
+ash_durb ishi {}
+durbatulûk ishi {}

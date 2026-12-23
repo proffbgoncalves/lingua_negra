@@ -1,0 +1,6 @@
+// 200 + 100 não cabe em ashuk, que tem 8 bits.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk soma = 200 + 100;
+}

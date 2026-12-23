@@ -1,0 +1,9 @@
+// A condição do laço precisa ser ashburz.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk n = 3;
+    durb_gimb n ishi {
+        n = n - 1;
+    }
+}

@@ -1,0 +1,22 @@
+// Um recurso de cada capacidade, com a serial iniciada antes do uso.
+lûg ishi {
+    gimbat sensor = nazg(2);
+    gimbat_ash botao = nazg(3);
+    gimbat_ashum luz = nazg_ashum(0);
+    thrakat led = nazg(13) : búrz;
+    thrakat_ashuk motor = nazg(9) : 0;
+}
+ash_durb ishi {
+    ash_nazg 115200;
+}
+durbatulûk ishi {
+    thrak thrak_burzash gimb_burzash botao ul led;
+    gimb gimb_burzash sensor == burz_ash ishi {
+        thrak thrak_ashuk motor 128;
+    }
+    thrak thrak_nazg "Luz: ";
+    thrak thrak_nazgul gimb_ashum luz;
+    gimb gimbatul ul recebido ishi {
+        thrak thrak_ash recebido;
+    }
+}

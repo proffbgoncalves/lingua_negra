@@ -1,0 +1,8 @@
+// O bloco durbatulûk não conta como laço para krimp_durb.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    gimb ash ishi {
+        krimp_durb;
+    }
+}

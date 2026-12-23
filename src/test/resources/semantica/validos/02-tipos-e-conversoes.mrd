@@ -1,0 +1,17 @@
+// Larguras, conversões explícitas, operações de bits e durações.
+lûg ishi {}
+krimp ashuk<16> mascara = 0x0FF0;
+ashum_nazg media = 0.0;
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk pequeno = 255;
+    ashum<16> negativo = -32768;
+    ashum soma = ashum(pequeno) + ashum(negativo);
+    media = ashum_nazg(soma) / 2.0;
+    ashuk<16> bits = aghuk<16>(mascara, thrakuk<16>(1, 4));
+    ashburz maior = soma > 0 agh_ash agh_burz (bits == 16);
+    nazgum pausa = nazgum(1, 2) + nazgum(3, 1);
+    gimb maior ishi {
+        thrak krimp_nazg pausa;
+    }
+}

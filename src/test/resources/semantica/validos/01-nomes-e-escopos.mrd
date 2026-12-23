@@ -1,0 +1,19 @@
+// O mesmo nome pode ser usado em blocos separados, e uma rotina pode ser chamada antes de aparecer.
+lûg ishi {}
+krimp ashuk limite = 10;
+durb ashuk primeira(ashuk valor) ishi {
+    thrakul segunda(valor);
+}
+durb ashuk segunda(ashuk valor) ishi {
+    thrakul valor + limite;
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    gimb ash ishi {
+        ashuk local = primeira(1);
+        local = local + 1;
+    } gimb_burz ishi {
+        ashum local = 5;
+        local = local - 1;
+    }
+}

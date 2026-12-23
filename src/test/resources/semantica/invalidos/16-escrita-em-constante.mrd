@@ -1,0 +1,7 @@
+// Uma constante não pode receber outro valor.
+lûg ishi {}
+krimp ashuk limite = 3;
+ash_durb ishi {}
+durbatulûk ishi {
+    limite = 4;
+}

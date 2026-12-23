@@ -1,0 +1,7 @@
+// O divisor é constante e vale zero.
+lûg ishi {}
+krimp ashum divisor = 0;
+ash_durb ishi {}
+durbatulûk ishi {
+    ashum resultado = 10 / divisor;
+}

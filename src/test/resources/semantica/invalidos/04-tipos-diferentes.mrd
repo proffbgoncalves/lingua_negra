@@ -1,0 +1,8 @@
+// Não há conversão automática entre ashuk e ashum.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk a = 1;
+    ashum b = 2;
+    ashum soma = a + b;
+}

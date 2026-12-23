@@ -1,0 +1,7 @@
+// O canal analógico 0 é o mesmo pino físico que o digital 54.
+lûg ishi {
+    gimbat botao = nazg(54);
+    gimbat_ashum luz = nazg_ashum(0);
+}
+ash_durb ishi {}
+durbatulûk ishi {}

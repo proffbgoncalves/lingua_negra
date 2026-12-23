@@ -1,0 +1,9 @@
+// A função somar exige dois argumentos.
+lûg ishi {}
+durb ashuk somar(ashuk a, ashuk b) ishi {
+    thrakul a + b;
+}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk resultado = somar(1);
+}

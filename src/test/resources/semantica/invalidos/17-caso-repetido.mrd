@@ -1,0 +1,10 @@
+// 2 e 0b10 são o mesmo valor.
+lûg ishi {}
+ash_durb ishi {}
+durbatulûk ishi {
+    ashuk opcao = 1;
+    gimbul opcao ishi {
+        gimb_ash 2 ishi {}
+        gimb_ash 0b10 ishi {}
+    }
+}
