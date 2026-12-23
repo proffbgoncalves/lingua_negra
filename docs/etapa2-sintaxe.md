@@ -30,19 +30,19 @@ Em `1 + 2 * 3`, o produto é o segundo operando da soma. Os operadores aritméti
 
 ## Verificação da sintaxe
 
-Os arquivos ficam em `src/test/resources/sintaxe/{validos,invalidos}`. Os cinco casos negativos passaram pelo lexer. Linhas começam em 1 e colunas em 0. A última coluna aponta para a saída do compilador local.
+Os arquivos ficam em `src/test/resources/sintaxe/{validos,invalidos}`. Os cinco casos negativos passaram pelo lexer. Linhas começam em 1 e colunas em 0. A última coluna traz a saída do compilador local e, para cada programa válido, a árvore do ANTLR Lab em SVG.
 
 | Programa | Objetivo e expectativa | Resultado observado |
 |---|---|---|
-| 01-expressoes | Aceitar precedência e conversão | [Árvore](evidencias/etapa2/01-expressoes.txt) |
-| 02-rotinas | Aceitar função, procedimento, chamada e retorno | [Árvore](evidencias/etapa2/02-rotinas.txt) |
-| 03-decisoes | Aceitar condição e seleção múltipla | [Árvore](evidencias/etapa2/03-decisoes.txt) |
-| 04-lacos | Aceitar os quatro laços, interrupção e continuação | [Árvore](evidencias/etapa2/04-lacos.txt) |
-| 05-recursos | Aceitar saída digital, vetor e índice | [Árvore](evidencias/etapa2/05-recursos.txt) |
+| 01-expressoes | Aceitar precedência e conversão | [Árvore local](evidencias/etapa2/01-expressoes.txt) · [ANTLR Lab (SVG)](antlrlab/01-expressoes.svg) |
+| 02-rotinas | Aceitar função, procedimento, chamada e retorno | [Árvore local](evidencias/etapa2/02-rotinas.txt) · [ANTLR Lab (SVG)](antlrlab/02-rotinas.svg) |
+| 03-decisoes | Aceitar condição e seleção múltipla | [Árvore local](evidencias/etapa2/03-decisoes.txt) · [ANTLR Lab (SVG)](antlrlab/03-decisoes.svg) |
+| 04-lacos | Aceitar os quatro laços, interrupção e continuação | [Árvore local](evidencias/etapa2/04-lacos.txt) · [ANTLR Lab (SVG)](antlrlab/04-lacos.svg) |
+| 05-recursos | Aceitar saída digital, vetor e índice | [Árvore local](evidencias/etapa2/05-recursos.txt) · [ANTLR Lab (SVG)](antlrlab/05-recursos.svg) |
 | 01-bloco | Rejeitar falta de ishi | [2:9](evidencias/etapa2/01-bloco.txt) |
 | 02-ordem | Rejeitar blocos fora de ordem | [2:0](evidencias/etapa2/02-ordem.txt) |
 | 03-gimb | Rejeitar ishi antes do comando | [4:4](evidencias/etapa2/03-gimb.txt) |
 | 04-durb-at | Rejeitar ishi antes da condição final | [4:30](evidencias/etapa2/04-durb-at.txt) |
 | 05-thrak | Rejeitar ação vazia | [4:9](evidencias/etapa2/05-thrak.txt) |
 
-Os testes adicionais cobrem comparações mistas, larguras inválidas e ausência de `ishi` em funções, casos e laços. As capturas de inspeção no ANTLR Lab ainda ficam pendentes para a entrega conjunta da etapa 2.
+Os testes adicionais cobrem comparações mistas, larguras inválidas e ausência de `ishi` em funções, casos e laços.

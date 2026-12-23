@@ -1,0 +1,13 @@
+lûg ishi {} // Este exemplo não declara recursos de pinos.
+durb ashuk somar(ashuk primeiro, ashuk segundo) ishi {
+    thrakul primeiro + segundo; // Retorna a soma.
+}
+durb durb_burz mostrar(ashuk valor) ishi {
+    thrak thrak_nazgul valor; // Imprime o argumento e LF.
+}
+ash_durb ishi {
+    ash_nazg 9600; // Inicializa a serial antes de mostrar.
+    ashuk resultado = somar(2, 3); // Chama a função e recebe 5.
+    thrak mostrar(resultado); // Passa 5 ao procedimento.
+}
+durbatulûk ishi {} // Nenhuma ação adicional é repetida.
